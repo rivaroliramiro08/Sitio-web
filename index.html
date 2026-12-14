@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Casa Pampa — Perfumería de autor argentina</title>
+  <meta name="description" content="Perfumes de autor creados en Grasse y macerados en Buenos Aires. Palo santo del Chaco, jazmín del país y limón de Tucumán en tandas chicas. Envíos a todo el país.">
+  <meta name="theme-color" content="#2c3220">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <div class="announcement">
+    <p class="announcement__text" id="announcement-text">Envío gratis desde $150.000 · 3 cuotas sin interés</p>
+  </div>
+
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a class="logo" href="#top">
+        <span class="logo__mark">CP</span>
+        <span class="logo__text">
+          <strong>Casa Pampa</strong>
+          <small>Perfumería de autor</small>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#coleccion">Colección</a>
+        <a href="#origen">Origen</a>
+        <a href="#envios">Envíos</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="cart-btn" type="button" data-open-cart aria-label="Abrir carrito">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8h12l1 12H5L6 8Z"/>
+            <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+          </svg>
+          <span class="cart-btn__count is-empty" data-cart-count>0</span>
+        </button>
+        <button class="menu-btn" type="button" data-nav-toggle aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true" inert>
+    <div class="mobile-nav__head">
+      <a class="logo" href="#top" data-nav-link>
+        <span class="logo__mark">CP</span>
+        <span class="logo__text"><strong>Casa Pampa</strong><small>Perfumería de autor</small></span>
+      </a>
+      <button class="icon-btn" type="button" data-nav-toggle aria-label="Cerrar menú">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-nav__links" aria-label="Menú móvil">
+      <a href="#coleccion" data-nav-link><span>01</span>Colección</a>
+      <a href="#origen" data-nav-link><span>02</span>Origen</a>
+      <a href="#envios" data-nav-link><span>03</span>Envíos</a>
+      <a href="#preguntas" data-nav-link><span>04</span>Preguntas</a>
+    </nav>
+    <div class="mobile-nav__foot">
+      <p>Showroom · Gorriti 4800, Palermo, CABA</p>
+      <a href="mailto:hola@casapampa.com.ar">hola@casapampa.com.ar</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="top">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">Perfumería de autor · Buenos Aires</p>
+          <h1 class="display hero__title">Perfume que<br>huele a <em>nosotros</em>.</h1>
+          <p class="hero__lead">Fórmulas creadas en Grasse, maceradas en Palermo y hechas con materias primas que tienen un mapa: jazmín del país, palo santo del Chaco, limón de Tucumán. Tandas chicas, sin apuro.</p>
+          <div class="hero__cta">
+            <a class="btn btn--dark" href="#coleccion">Ver la colección <span class="arrow">→</span></a>
+            <a class="link-arrow" href="#origen">De dónde vienen <span>↗</span></a>
+          </div>
+          <div class="hero__stats">
+            <div class="hero__stat"><strong>8</strong><span>semanas de maceración</span></div>
+            <div class="hero__stat"><strong>300</strong><span>frascos por tanda</span></div>
+            <div class="hero__stat"><strong>24 h</strong><span>envío en CABA</span></div>
+          </div>
+        </div>
+
+        <!-- FOTO HERO: cuando tengas la foto, reemplazá todo el bloque .hero__stage por
+             <div class="hero__stage"><img class="hero__photo" src="assets/hero.jpg" alt="..."></div> -->
+        <div class="hero__stage" aria-hidden="true">
+          <div class="hero__arch"></div>
+          <div class="hero__halo"></div>
+
+          <div class="bottle bottle--hero" style="--liquid-a:#eac47e;--liquid-b:#a66d22;--cap:#2e3423;">
+            <span class="bottle__cap"></span>
+            <span class="bottle__collar"></span>
+            <span class="bottle__body">
+              <span class="bottle__liquid"></span>
+              <span class="bottle__label">
+                <em>Casa Pampa</em>
+                <strong>Oro de<br>Salta</strong>
+                <small>Extrait · 100 ml</small>
+              </span>
+            </span>
+          </div>
+
+          <div class="note-chip note-chip--a"><span></span>Azafrán</div>
+          <div class="note-chip note-chip--b"><span></span>Palo santo</div>
+          <div class="note-chip note-chip--c"><span></span>Ámbar</div>
+
+          <div class="hero__caption">
+            <span>Edición limitada · 120 frascos</span>
+            <strong>Oro de Salta · $480.000</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span>Hecho en Buenos Aires</span><i>✳</i>
+          <span>Grasse × Pampa</span><i>✳</i>
+          <span>Maceración lenta</span><i>✳</i>
+          <span>Materias primas nobles</span><i>✳</i>
+          <span>Tandas de 300</span><i>✳</i>
+          <span>Envíos a todo el país</span><i>✳</i>
+        </div>
+        <div class="marquee__group">
+          <span>Hecho en Buenos Aires</span><i>✳</i>
+          <span>Grasse × Pampa</span><i>✳</i>
+          <span>Maceración lenta</span><i>✳</i>
+          <span>Materias primas nobles</span><i>✳</i>
+          <span>Tandas de 300</span><i>✳</i>
+          <span>Envíos a todo el país</span><i>✳</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== COLECCIÓN ===================== -->
+    <section class="section collection" id="coleccion">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">La colección</p>
+            <h2 class="display section__title">Nueve formas de<br><em>estar en algún lado</em>.</h2>
+          </div>
+          <p class="section-head__note">Cada fragancia es una escena. No hay perfumes “para todos”: hay uno para el mediodía de verano y otro para la sobremesa de invierno. En el showroom los probás todos.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filtrar perfumes por familia" data-reveal>
+          <button class="chip is-active" type="button" data-filter="todos">Todas</button>
+          <button class="chip" type="button" data-filter="citricos">Cítricos</button>
+          <button class="chip" type="button" data-filter="florales">Florales</button>
+          <button class="chip" type="button" data-filter="amaderados">Amaderados</button>
+          <button class="chip" type="button" data-filter="intensos">Intensos</button>
+        </div>
+
+        <div class="product-grid" id="product-grid">
+          <!-- Las tarjetas se generan desde script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EDICIÓN LIMITADA ===================== -->
+    <section class="section section--tight feature-wrap">
+      <div class="container">
+        <div class="feature" data-reveal>
+          <div class="feature__copy">
+            <p class="eyebrow eyebrow--gold">Edición limitada · 120 frascos</p>
+            <h2 class="display feature__title">Oro de<br><em>Salta</em>.</h2>
+            <p class="feature__text">Azafrán, palo santo y ámbar. Nuestra fórmula más concentrada, macerada nueve meses y numerada a mano. Un perfume para guardar, no para usar todos los días.</p>
+            <ul class="feature__meta">
+              <li>Extrait de Parfum · 100 ml</li>
+              <li>Concentración 32 %</li>
+              <li>120 frascos numerados</li>
+            </ul>
+            <div class="feature__foot">
+              <div class="feature__price">
+                <strong>$480.000</strong>
+                <span>3 cuotas sin interés</span>
+              </div>
+              <button class="btn btn--gold" type="button" data-add="oro-de-salta">Agregar <span class="arrow">→</span></button>
+            </div>
+          </div>
+          <div class="feature__visual" aria-hidden="true">
+            <div class="bottle bottle--feature" style="--liquid-a:#eac47e;--liquid-b:#a66d22;--cap:#2e3423;">
+              <span class="bottle__cap"></span>
+              <span class="bottle__collar"></span>
+              <span class="bottle__body">
+                <span class="bottle__liquid"></span>
+                <span class="bottle__label">
+                  <em>Casa Pampa</em>
+                  <strong>Oro de<br>Salta</strong>
+                  <small>N.º 038 / 120</small>
+                </span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ORIGEN ===================== -->
+    <section class="origin" id="origen">
+      <div class="container">
+        <div class="origin__intro" data-reveal>
+          <div>
+            <p class="eyebrow eyebrow--gold">El origen</p>
+            <h2 class="display origin__title">De Grasse<br>a <em>Palermo</em>.</h2>
+          </div>
+          <p class="origin__lead">No compramos frascos con etiqueta ajena. Formulamos, maceramos y envasamos nosotros: un perfume nuestro empieza en un laboratorio de Grasse, pasa ocho semanas quieto en un taller de Buenos Aires y termina en tu piel con algo del paisaje argentino adentro.</p>
+        </div>
+
+        <div class="route" data-reveal aria-label="Recorrido del perfume: Grasse, Palermo, materias primas argentinas, tu casa">
+          <span class="route__stop"><small>01</small>Grasse</span>
+          <span class="route__line"></span>
+          <span class="route__stop"><small>02</small>Palermo</span>
+          <span class="route__line"></span>
+          <span class="route__stop"><small>03</small>Chaco · Tucumán</span>
+          <span class="route__line"></span>
+          <span class="route__stop route__stop--final"><small>04</small>Tu casa</span>
+        </div>
+
+        <div class="origin__grid">
+          <article class="origin-card" data-reveal>
+            <span class="origin-card__num">01</span>
+            <h3 class="display">La nariz</h3>
+            <p class="origin-card__place">Grasse, Francia</p>
+            <p>Trabajamos con un perfumista formado en la capital mundial del perfume. Ahí se arman las fórmulas, se prueban las proporciones y se eligen los absolutos que después viajan al sur.</p>
+          </article>
+          <article class="origin-card" data-reveal>
+            <span class="origin-card__num">02</span>
+            <h3 class="display">El taller</h3>
+            <p class="origin-card__place">Palermo, Buenos Aires</p>
+            <p>Los concentrados llegan a nuestro taller, se pesan a mano y se dejan macerar entre ocho y nueve meses. Recién ahí se filtran, se envasan y se numeran. Tandas de 300, nunca más.</p>
+          </article>
+          <article class="origin-card" data-reveal>
+            <span class="origin-card__num">03</span>
+            <h3 class="display">La materia</h3>
+            <p class="origin-card__place">Argentina</p>
+            <p>Palo santo del Chaco, limón de Tucumán, jazmín del país y mburucuyá de Misiones. Ingredientes que no viajan de lejos y que le dan a cada fórmula un acento que no se copia.</p>
+          </article>
+        </div>
+
+        <ul class="origin__tags" data-reveal>
+          <li>Maceración 8 semanas</li>
+          <li>Tandas de 300</li>
+          <li>Vidrio reciclable</li>
+          <li>Sin testeo en animales</li>
+          <li>Hecho en Argentina</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== ENVÍOS ===================== -->
+    <section class="section shipping" id="envios">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">Envíos y retiro</p>
+            <h2 class="display section__title">De nuestro taller<br><em>a tu puerta</em>.</h2>
+          </div>
+          <p class="section-head__note">Despachamos de lunes a viernes antes de las 15 h. En CABA tenemos moto propia; al interior, Correo Argentino con seguimiento. También podés retirar sin cargo en Palermo.</p>
+        </div>
+
+        <div class="shipping__grid">
+          <div class="ship-cards">
+            <article class="ship-card" data-reveal>
+              <span class="ship-card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              </span>
+              <h3>Retiro en showroom</h3>
+              <p>Gorriti 4800, Palermo. Jueves a sábado de 12 a 19 h. Coordinamos por WhatsApp.</p>
+              <div class="ship-card__foot"><strong>Sin cargo</strong><span>Palermo · CABA</span></div>
+            </article>
+            <article class="ship-card" data-reveal>
+              <span class="ship-card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="2.6"/><circle cx="18" cy="17" r="2.6"/><path d="M8.6 17h6.8M6 14.4h3l2-5h4l3 5.5"/><path d="M13 6h3"/></svg>
+              </span>
+              <h3>CABA · moto</h3>
+              <p>Pedidos antes de las 15 h salen el mismo día. Llega en 24 a 48 h hábiles.</p>
+              <div class="ship-card__foot"><strong>$7.900</strong><span>24 a 48 h</span></div>
+            </article>
+            <article class="ship-card" data-reveal>
+              <span class="ship-card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3.2V16h-7"/><circle cx="7" cy="18" r="1.7"/><circle cx="17.5" cy="18" r="1.7"/></svg>
+              </span>
+              <h3>Todo el país</h3>
+              <p>Correo Argentino a domicilio o sucursal, con código de seguimiento.</p>
+              <div class="ship-card__foot"><strong>$13.500</strong><span>3 a 6 días hábiles</span></div>
+            </article>
+            <article class="ship-card ship-card--gift" data-reveal>
+              <span class="ship-card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 14.4 9H20l-4.5 3.6 1.7 5.9-5.2-3.6-5.2 3.6 1.7-5.9L4 9h5.6L12 3.5Z"/></svg>
+              </span>
+              <h3>Envío bonificado</h3>
+              <p>En compras desde $150.000 el envío a todo el país corre por nuestra cuenta.</p>
+              <div class="ship-card__foot"><strong>Gratis</strong><span>Se aplica en el carrito</span></div>
+            </article>
+          </div>
+
+          <form class="estimator" id="shipping-form" novalidate data-reveal>
+            <p class="eyebrow eyebrow--gold">Calculá tu envío</p>
+            <h3 class="display">¿Dónde lo<br>mandamos?</h3>
+            <div class="field">
+              <label for="province">Provincia o jurisdicción</label>
+              <select id="province" name="province" required>
+                <option value="">Elegí una opción</option>
+                <option value="caba">Ciudad de Buenos Aires</option>
+                <option value="gba">Buenos Aires · GBA</option>
+                <option value="bsas">Buenos Aires · interior</option>
+                <option value="centro">Córdoba, Santa Fe o Entre Ríos</option>
+                <option value="cuyo">Mendoza, San Juan o San Luis</option>
+                <option value="noa">Salta, Tucumán, Jujuy o Santiago</option>
+                <option value="nea">Misiones, Corrientes o Chaco</option>
+                <option value="patagonia">Neuquén, Río Negro, Chubut o Santa Cruz</option>
+                <option value="tierra">Tierra del Fuego</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="zip">Código postal <small>(opcional)</small></label>
+              <input id="zip" name="zip" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="postal-code" placeholder="1425">
+            </div>
+            <button class="btn btn--light btn--block" type="submit">Calcular envío</button>
+            <div class="estimate" data-estimate aria-live="polite">
+              <p>Completá tu provincia para ver el costo y el tiempo estimado.</p>
+            </div>
+            <p class="estimator__note">Los tiempos se cuentan en días hábiles desde el despacho. Si tu compra supera $150.000, el envío es gratis.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RESEÑAS ===================== -->
+    <section class="section reviews">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">Lo que dicen</p>
+            <h2 class="display section__title">Cartas que<br><em>nos llegan</em>.</h2>
+          </div>
+          <p class="section-head__note"><span class="stars" aria-hidden="true">★★★★★</span><br>4,9 de 5 · 312 reseñas verificadas</p>
+        </div>
+
+        <div class="reviews__grid">
+          <blockquote class="review" data-reveal>
+            <p class="review__text">“Compré Palo Santo sin probarlo y me arrepentí de no haber llevado dos. Es la primera vez que un perfume me hace acordar a un lugar y no a otra persona.”</p>
+            <footer><span class="review__avatar">MR</span><div><strong>Malena R.</strong><span>Palermo · Palo Santo</span></div></footer>
+          </blockquote>
+          <blockquote class="review" data-reveal>
+            <p class="review__text">“Llegó en dos días a Córdoba, impecable. El frasco es hermoso y el jazmín dura todo el día. Se nota que no es un perfume armado con apuro.”</p>
+            <footer><span class="review__avatar">JT</span><div><strong>Julián T.</strong><span>Córdoba · Jazmín Criollo</span></div></footer>
+          </blockquote>
+          <blockquote class="review" data-reveal>
+            <p class="review__text">“Fui al showroom a probar y me quedé una hora charlando. Me llevé Sal del Plata para el verano y ya estoy esperando el invierno para el Cuero.”</p>
+            <footer><span class="review__avatar">SB</span><div><strong>Sofía B.</strong><span>Rosario · Sal del Plata</span></div></footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ ===================== -->
+    <section class="section faq" id="preguntas">
+      <div class="container faq__grid">
+        <div class="faq__intro" data-reveal>
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2 class="display">Antes de<br><em>elegir</em>.</h2>
+          <p class="faq__lead">Si te queda una duda que no está acá, escribinos. Contestamos nosotros, no un bot.</p>
+          <a class="link-arrow" href="mailto:hola@casapampa.com.ar">hola@casapampa.com.ar <span>↗</span></a>
+        </div>
+
+        <div class="faq__list" data-reveal>
+          <details class="faq__item">
+            <summary>¿Son perfumes originales o réplicas?<span class="faq__icon" aria-hidden="true">+</span></summary>
+            <p>Son nuestros. No vendemos réplicas ni imitaciones: formulamos cada fragancia con un perfumista, compramos los concentrados y las materias primas, y producimos en tandas chicas en Buenos Aires. Cada frasco sale de nuestro taller.</p>
+          </details>
+          <details class="faq__item">
+            <summary>¿Cuánto dura la fragancia en la piel?<span class="faq__icon" aria-hidden="true">+</span></summary>
+            <p>Las Eau de Parfum duran entre 6 y 9 horas; los Extrait, entre 10 y 14. La duración cambia según la piel, el clima y la zona donde te lo apliques. Recomendamos dos toques en cuello y uno en la muñeca.</p>
+          </details>
+          <details class="faq__item">
+            <summary>¿Puedo probar antes de comprar?<span class="faq__icon" aria-hidden="true">+</span></summary>
+            <p>Sí. En el showroom de Palermo podés probar toda la colección sin cargo. También vendemos un set de descubrimiento con cinco muestras de 2 ml por $24.000, que después se descuenta de tu primera compra de 100 ml.</p>
+          </details>
+          <details class="faq__item">
+            <summary>¿Cómo se aplica y se conserva?<span class="faq__icon" aria-hidden="true">+</span></summary>
+            <p>Aplicá sobre piel limpia y hidratada, a unos 15 cm de distancia. Guardá el frasco lejos de la luz directa y del calor: el baño no es buen lugar. Bien cuidado, un perfume dura años.</p>
+          </details>
+          <details class="faq__item">
+            <summary>¿Puedo cambiar o devolver mi compra?<span class="faq__icon" aria-hidden="true">+</span></summary>
+            <p>Tenés 30 días para devolver un frasco sin abrir, en su caja original. Si llega dañado o no es lo que pediste, lo cambiamos sin costo. Escribinos a hola@casapampa.com.ar y lo resolvemos.</p>
+          </details>
+          <details class="faq__item">
+            <summary>¿Hacen envíos al exterior?<span class="faq__icon" aria-hidden="true">+</span></summary>
+            <p>Por ahora enviamos solo dentro de Argentina. Si estás afuera y querés encargar, escribinos: armamos envíos puntuales por courier privado, con costo y tiempo a confirmar.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== NEWSLETTER ===================== -->
+    <section class="newsletter">
+      <div class="container">
+        <div class="newsletter__panel" data-reveal>
+          <div class="newsletter__copy">
+            <p class="eyebrow eyebrow--gold">Carta de Casa Pampa</p>
+            <h2 class="display">Diez por ciento<br>y una <em>historia</em>.</h2>
+            <p>Una vez por mes contamos qué estamos macerando, de dónde llegó la materia prima y qué perfume nuevo se viene. De regalo, 10 % en tu primera compra.</p>
+          </div>
+          <form class="newsletter__form" data-newsletter>
+            <label class="sr-only" for="email">Tu email</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="tu@email.com" required>
+            <button class="btn btn--gold" type="submit">Quiero entrar <span class="arrow">→</span></button>
+            <p class="newsletter__note">Una vez por mes. Sin spam. Te podés ir cuando quieras.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="logo logo--footer" href="#top">
+            <span class="logo__mark">CP</span>
+            <span class="logo__text"><strong>Casa Pampa</strong><small>Perfumería de autor</small></span>
+          </a>
+          <p>Perfumería de autor argentina. Fórmulas de Grasse, maceración en Buenos Aires y materias primas de acá.</p>
+          <p class="footer__address">Showroom · Gorriti 4800, Palermo, CABA<br>Jueves a sábado, 12 a 19 h</p>
+        </div>
+        <div class="footer__col">
+          <h3>Tienda</h3>
+          <a href="#coleccion">Colección completa</a>
+          <a href="#coleccion">Set de descubrimiento</a>
+          <a href="#origen">Nuestro origen</a>
+          <a href="#preguntas">Preguntas frecuentes</a>
+        </div>
+        <div class="footer__col">
+          <h3>Ayuda</h3>
+          <a href="#envios">Envíos y entregas</a>
+          <a href="#envios">Retiro en showroom</a>
+          <a href="#preguntas">Cambios y devoluciones</a>
+          <a href="mailto:hola@casapampa.com.ar">Contacto</a>
+        </div>
+        <div class="footer__col footer__col--contact">
+          <h3>Contacto</h3>
+          <a href="mailto:hola@casapampa.com.ar">hola@casapampa.com.ar</a>
+          <a href="https://wa.me/5491100000000" target="_blank" rel="noopener">WhatsApp +54 9 11 0000 0000</a>
+          <p>Lunes a viernes, 10 a 18 h.</p>
+          <div class="footer__social">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
+            <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">TikTok</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 Casa Pampa</span>
+        <span>Hecho en Buenos Aires</span>
+        <span>Mercado Pago · Transferencia · 3 cuotas</span>
+      </div>
+
+      <p class="footer__wordmark" aria-hidden="true">Casa Pampa</p>
+    </div>
+  </footer>
+
+  <!-- ===================== CARRITO ===================== -->
+  <div class="scrim" data-close-cart></div>
+  <aside class="cart" id="cart" aria-labelledby="cart-title" aria-hidden="true" inert>
+    <header class="cart__head">
+      <div>
+        <p class="eyebrow">Tu selección</p>
+        <h2 class="display" id="cart-title">Carrito <span data-cart-inline>(0)</span></h2>
+      </div>
+      <button class="icon-btn" type="button" data-close-cart aria-label="Cerrar carrito">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+
+    <div class="cart__ship">
+      <p data-ship-message>Envío gratis desde $150.000.</p>
+      <div class="progress" aria-hidden="true"><span data-ship-bar></span></div>
+    </div>
+
+    <div class="cart__items" data-cart-items></div>
+
+    <footer class="cart__foot">
+      <div class="field field--cart">
+        <label for="cart-shipping">Método de envío</label>
+        <select id="cart-shipping" class="select"></select>
+      </div>
+      <div class="cart__lines">
+        <div class="cart__line"><span>Subtotal</span><strong data-subtotal>$0</strong></div>
+        <div class="cart__line"><span>Envío</span><strong data-shipping>$0</strong></div>
+        <div class="cart__total"><span>Total</span><strong data-total>$0</strong></div>
+      </div>
+      <button class="btn btn--dark btn--block" type="button" data-checkout>Finalizar compra <span class="arrow">→</span></button>
+      <p class="cart__note">Pago seguro con Mercado Pago o transferencia. Envío bonificado desde $150.000.</p>
+    </footer>
+  </aside>
+
+  <!-- ===================== PRODUCTO / MODAL ===================== -->
+  <div class="modal" id="modal" aria-hidden="true" inert>
+    <div class="modal__scrim" data-close-modal></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+      <button class="modal__close" type="button" data-close-modal aria-label="Cerrar ficha">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="modal__media" data-modal-media></div>
+      <div class="modal__info">
+        <p class="eyebrow" data-modal-family></p>
+        <h2 class="display modal__name" id="modal-name" data-modal-name></h2>
+        <p class="modal__desc" data-modal-desc></p>
+        <ul class="note-list" data-modal-notes></ul>
+        <div class="modal__price">
+          <strong data-modal-price></strong>
+          <small data-modal-meta></small>
+        </div>
+        <button class="btn btn--dark btn--block" type="button" data-modal-add>Agregar al carrito <span class="arrow">→</span></button>
+        <p class="modal__fine">Envío gratis desde $150.000 · 30 días para devoluciones</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
