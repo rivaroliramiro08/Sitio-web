@@ -1,85 +1,71 @@
-# 🌿 Casa Pampa — Perfumería de autor argentina
+# Casa Pampa — Perfumería de autor
 
-> **Perfume que huele a *nosotros*.**
-> Fórmulas creadas en Grasse, maceradas en Palermo y hechas con materias primas que tienen un mapa: jazmín del país, palo santo del Chaco y limón de Tucumán.
+Sitio de una marca argentina de perfumes de autor, hecho con HTML, CSS y JavaScript puro (sin frameworks ni dependencias).
 
-🔗 **Sitio en vivo:** [rivaroliramiro08.github.io/Sitio-web](https://rivaroliramiro08.github.io/Sitio-web/)
+## Cómo abrirlo
 
----
-
-## 📖 Sobre el proyecto
-
-Sitio web de **Casa Pampa**, una marca de perfumería de autor de Buenos Aires. Es una tienda online de una sola página (*landing + e-commerce*) que presenta la colección, cuenta el origen de los perfumes, explica los envíos y responde las dudas más comunes, con un carrito de compras integrado.
-
-El sitio está publicado con **GitHub Pages**.
-
-## ✨ Qué incluye
-
-- **Colección filtrable** por familia olfativa: Cítricos, Florales, Amaderados e Intensos.
-- **Edición limitada destacada:** *Oro de Salta* (Extrait de Parfum, 100 ml, 120 frascos numerados).
-- **Sección "Origen":** el recorrido del perfume de Grasse (Francia) → Palermo (CABA) → materias primas argentinas → tu casa.
-- **Envíos y retiro:** retiro en showroom, moto en CABA y Correo Argentino al resto del país, con **calculadora de envío por provincia**.
-- **Carrito de compras** con subtotal, envío y total, y envío gratis a partir de $150.000.
-- **Reseñas** de clientes.
-- **Preguntas frecuentes** en formato acordeón (originalidad, duración, cómo probar, cuidados, devoluciones y envíos al exterior).
-- **Newsletter** con 10 % de descuento en la primera compra.
-- **Accesibilidad:** enlace "Saltar al contenido" y navegación por secciones.
-- **Diseño responsive** para celular, tablet y escritorio.
-
-## 🧭 Secciones del sitio
-
-| Sección | Descripción |
-|---|---|
-| **Colección** | Las nueve fragancias, con filtros por familia olfativa |
-| **Origen** | Cómo se formula, macera y envasa cada perfume |
-| **Envíos** | Costos, tiempos, retiro y calculadora por provincia |
-| **Preguntas** | FAQ y contacto |
-
-## 🚚 Envíos (resumen)
-
-| Modalidad | Costo | Tiempo |
-|---|---|---|
-| Retiro en showroom (Palermo) | Sin cargo | Coordinado por WhatsApp |
-| CABA en moto | $7.900 | 24 a 48 h hábiles |
-| Todo el país (Correo Argentino) | $13.500 | 3 a 6 días hábiles |
-| Compras desde $150.000 | **Gratis** | — |
-
-Pagos con **Mercado Pago** o transferencia, hasta **3 cuotas sin interés**.
-
-## 🛠️ Cómo correrlo en local
-
-Es un sitio estático, así que no necesita instalación ni build.
+Podés abrir `index.html` directamente en el navegador. Para que el carrito, las fuentes y el SEO funcionen óptimo, conviene levantar un servidor local:
 
 ```bash
-# 1. Clonar el repositorio
-git clone https://github.com/rivaroliramiro08/Sitio-web.git
-cd Sitio-web
-
-# 2. Abrir index.html en el navegador
-#    o levantar un servidor local, por ejemplo:
-python3 -m http.server 8000
-# y entrar a http://localhost:8000
+python -m http.server 8000
 ```
 
-## 🚀 Deploy
+Después entrá a `http://localhost:8000`. Si no tenés Python, cualquier servidor estático sirve (por ejemplo la extensión Live Server de VS Code).
 
-El sitio se publica automáticamente con **GitHub Pages** desde este repositorio:
+## Archivos
 
-1. En el repo, ir a **Settings → Pages**.
-2. En *Source*, elegir la rama (por ejemplo `main`) y la carpeta raíz `/`.
-3. Guardar. En unos minutos queda disponible en `https://rivaroliramiro08.github.io/Sitio-web/`.
+- `index.html` — estructura y contenido de todas las secciones.
+- `styles.css` — diseño, paleta, tipografía, botellas ilustradas y responsive.
+- `script.js` — catálogo, filtros, carrito, ficha de producto, envíos y animaciones.
+- `assets/favicon.svg` — ícono del sitio.
+- `robots.txt` — configuración para buscadores (útil al publicar el sitio).
 
-## 📍 Contacto de la marca
+## Cómo agregar tus fotos
 
-- **Showroom:** Gorriti 4800, Palermo, CABA (jueves a sábado, 12 a 19 h)
-- **Email:** hola@casapampa.com.ar
-- **Atención:** lunes a viernes, 10 a 18 h
+Las botellas doradas, verdes y rosadas que se ven hoy son ilustraciones hechas en CSS. Cuando tengas las fotos:
 
-## 👤 Autor
+1. Guardalas en la carpeta `assets/` (por ejemplo `assets/pampa-humeda.jpg`).
+2. En `script.js`, buscá el producto dentro del array `PRODUCTS` y completá la propiedad `image`:
 
-Desarrollado por **[@rivaroliramiro08](https://github.com/rivaroliramiro08)**.
+```js
+{
+  id: 'pampa-humeda',
+  name: 'Pampa Húmeda',
+  ...
+  image: 'assets/pampa-humeda.jpg'
+}
+```
 
-## 📄 Licencia
+La foto reemplaza automáticamente a la botella en la tarjeta, el carrito y la ficha del producto. Para la foto principal del hero, en `index.html` buscá el comentario `FOTO HERO` y reemplazá el bloque `.hero__stage` por:
 
-Todos los derechos reservados © 2026 Casa Pampa. Los textos, imágenes y la marca son propiedad de Casa Pampa.
-Si querés liberar el código, agregá un archivo `LICENSE` (por ejemplo MIT) y actualizá esta sección.
+```html
+<div class="hero__stage">
+  <img class="hero__photo" src="assets/hero.jpg" alt="Oro de Salta, edición limitada">
+</div>
+```
+
+> Para que esa foto se vea bien, agregá en `styles.css`:
+> `.hero__photo { width: 100%; height: 100%; object-fit: cover; border-radius: 999px 999px 22px 22px; }`
+
+## Cómo cambiar precios y textos
+
+- **Precios:** en `script.js`, propiedad `price` de cada producto. Están en pesos argentinos, sin decimales.
+- **Nombres, notas y descripciones:** en el mismo array `PRODUCTS`.
+- **Costo de envío:** objeto `SHIPPING` (carrito) y `ZONES` (calculadora por provincia), también en `script.js`.
+- **Umbral de envío gratis:** constante `FREE_SHIPPING` (hoy `150000`).
+- **WhatsApp, mail y dirección:** en `index.html`, dentro del footer y del menú móvil. Hay un número de ejemplo (`5491100000000`) que conviene reemplazar.
+
+## Qué incluye
+
+- Catálogo de 9 fragancias con filtros por familia olfativa.
+- Carrito lateral con cantidades, persistencia en `localStorage`, subtotal, envío y total.
+- Envío gratis automático desde $150.000.
+- Calculadora de envíos por provincia.
+- Ficha de producto en modal.
+- Sección de origen (Grasse → Palermo → materias primas argentinas).
+- Newsletter, preguntas frecuentes, reseñas y footer.
+- Diseño responsive, animaciones suaves y respeto por `prefers-reduced-motion`.
+
+## Nota
+
+El checkout es una demostración: al finalizar compra muestra un aviso para conectar Mercado Pago, transferencia o WhatsApp. No procesa pagos reales.
