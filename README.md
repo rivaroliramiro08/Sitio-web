@@ -1,56 +1,85 @@
-Casa Pampa
+# 🌿 Casa Pampa — Perfumería de autor argentina
 
-Sitio web de Casa Pampa, una perfumería de autor argentina. Las fórmulas se crean en Grasse (Francia), se maceran en un taller de Palermo, Buenos Aires, y usan materias primas del país: palo santo del Chaco, jazmín del país, limón de Tucumán y mburucuyá de Misiones. Se fabrican en tandas de 300 frascos.
+> **Perfume que huele a *nosotros*.**
+> Fórmulas creadas en Grasse, maceradas en Palermo y hechas con materias primas que tienen un mapa: jazmín del país, palo santo del Chaco y limón de Tucumán.
 
-Sitio publicado: https://rivaroliramiro08.github.io/Sitio-web/
+🔗 **Sitio en vivo:** [rivaroliramiro08.github.io/Sitio-web](https://rivaroliramiro08.github.io/Sitio-web/)
 
-Qué hay en la página
+---
 
-Barra superior y menú. Aviso de envío gratis desde $150.000 y 3 cuotas sin interés. Menú con cuatro secciones: Colección, Origen, Envíos y Preguntas. Ícono del carrito con contador.
+## 📖 Sobre el proyecto
 
-Inicio. Título "Perfume que huele a nosotros" y tres datos de la marca: 8 semanas de maceración, 300 frascos por tanda y envío en 24 h en CABA.
+Sitio web de **Casa Pampa**, una marca de perfumería de autor de Buenos Aires. Es una tienda online de una sola página (*landing + e-commerce*) que presenta la colección, cuenta el origen de los perfumes, explica los envíos y responde las dudas más comunes, con un carrito de compras integrado.
 
-Colección. Se presenta como "nueve formas de estar en algún lado". Tiene filtros por familia (Todas, Cítricos, Florales, Amaderados, Intensos). Entre los perfumes que aparecen en el sitio están Oro de Salta, Palo Santo, Jazmín Criollo, Sal del Plata y Cuero.
+El sitio está publicado con **GitHub Pages**.
 
-Oro de Salta (edición limitada). Extrait de Parfum de 100 ml con azafrán, palo santo y ámbar. Concentración del 32 %, 120 frascos numerados a mano, $480.000. Se puede pagar en 3 cuotas sin interés y agregar al carrito.
+## ✨ Qué incluye
 
-Origen. Explica el recorrido en cuatro pasos: la nariz (Grasse), el taller (Palermo), la materia prima (Chaco, Tucumán, Misiones) y la entrega. Dice que los concentrados maceran entre ocho y nueve meses y que el vidrio es reciclable y no se testea en animales.
+- **Colección filtrable** por familia olfativa: Cítricos, Florales, Amaderados e Intensos.
+- **Edición limitada destacada:** *Oro de Salta* (Extrait de Parfum, 100 ml, 120 frascos numerados).
+- **Sección "Origen":** el recorrido del perfume de Grasse (Francia) → Palermo (CABA) → materias primas argentinas → tu casa.
+- **Envíos y retiro:** retiro en showroom, moto en CABA y Correo Argentino al resto del país, con **calculadora de envío por provincia**.
+- **Carrito de compras** con subtotal, envío y total, y envío gratis a partir de $150.000.
+- **Reseñas** de clientes.
+- **Preguntas frecuentes** en formato acordeón (originalidad, duración, cómo probar, cuidados, devoluciones y envíos al exterior).
+- **Newsletter** con 10 % de descuento en la primera compra.
+- **Accesibilidad:** enlace "Saltar al contenido" y navegación por secciones.
+- **Diseño responsive** para celular, tablet y escritorio.
 
-Envíos y retiro.
+## 🧭 Secciones del sitio
 
-Retiro gratis en el showroom: Gorriti 4800, Palermo, jueves a sábado de 12 a 19 h.
-CABA en moto: $7.900, llega en 24 a 48 h hábiles. Los pedidos hechos antes de las 15 h salen el mismo día.
-Todo el país por Correo Argentino: $13.500, 3 a 6 días hábiles.
-Compras desde $150.000: envío gratis.
+| Sección | Descripción |
+|---|---|
+| **Colección** | Las nueve fragancias, con filtros por familia olfativa |
+| **Origen** | Cómo se formula, macera y envasa cada perfume |
+| **Envíos** | Costos, tiempos, retiro y calculadora por provincia |
+| **Preguntas** | FAQ y contacto |
 
-Hay una calculadora donde se elige la provincia (y opcionalmente el código postal) y muestra el costo y el tiempo estimado.
+## 🚚 Envíos (resumen)
 
-Reseñas. Puntaje de 4,9 sobre 5 con 312 reseñas y tres comentarios de clientes.
+| Modalidad | Costo | Tiempo |
+|---|---|---|
+| Retiro en showroom (Palermo) | Sin cargo | Coordinado por WhatsApp |
+| CABA en moto | $7.900 | 24 a 48 h hábiles |
+| Todo el país (Correo Argentino) | $13.500 | 3 a 6 días hábiles |
+| Compras desde $150.000 | **Gratis** | — |
 
-Preguntas frecuentes. Seis preguntas que se despliegan al hacer clic:
+Pagos con **Mercado Pago** o transferencia, hasta **3 cuotas sin interés**.
 
-si los perfumes son originales o réplicas (son propios)
-cuánto dura en la piel (Eau de Parfum de 6 a 9 horas, Extrait de 10 a 14)
-si se puede probar antes de comprar (en el showroom, o con un set de 5 muestras de 2 ml por $24.000 que se descuenta de la primera compra)
-cómo se aplica y se conserva
-cambios y devoluciones (30 días con el frasco sin abrir)
-envíos al exterior (por ahora solo Argentina)
+## 🛠️ Cómo correrlo en local
 
-Newsletter. Un mail por mes y 10 % de descuento en la primera compra.
+Es un sitio estático, así que no necesita instalación ni build.
 
-Carrito. Panel lateral con subtotal, envío y total. Se paga con Mercado Pago o transferencia.
-
-Pie de página. Dirección del showroom, mail (hola@casapampa.com.ar), WhatsApp, Instagram, TikTok y medios de pago.
-
-Tecnologías
-
-HTML, CSS y JavaScript. Se publica con GitHub Pages.
-
-Cómo verlo en tu compu
-
-Clonás el repositorio y abrís index.html en el navegador:
-
+```bash
+# 1. Clonar el repositorio
 git clone https://github.com/rivaroliramiro08/Sitio-web.git
+cd Sitio-web
 
-Autor:
-Ramiro Rivaroli
+# 2. Abrir index.html en el navegador
+#    o levantar un servidor local, por ejemplo:
+python3 -m http.server 8000
+# y entrar a http://localhost:8000
+```
+
+## 🚀 Deploy
+
+El sitio se publica automáticamente con **GitHub Pages** desde este repositorio:
+
+1. En el repo, ir a **Settings → Pages**.
+2. En *Source*, elegir la rama (por ejemplo `main`) y la carpeta raíz `/`.
+3. Guardar. En unos minutos queda disponible en `https://rivaroliramiro08.github.io/Sitio-web/`.
+
+## 📍 Contacto de la marca
+
+- **Showroom:** Gorriti 4800, Palermo, CABA (jueves a sábado, 12 a 19 h)
+- **Email:** hola@casapampa.com.ar
+- **Atención:** lunes a viernes, 10 a 18 h
+
+## 👤 Autor
+
+Desarrollado por **[@rivaroliramiro08](https://github.com/rivaroliramiro08)**.
+
+## 📄 Licencia
+
+Todos los derechos reservados © 2026 Casa Pampa. Los textos, imágenes y la marca son propiedad de Casa Pampa.
+Si querés liberar el código, agregá un archivo `LICENSE` (por ejemplo MIT) y actualizá esta sección.
