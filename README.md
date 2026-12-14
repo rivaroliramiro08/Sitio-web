@@ -1,71 +1,56 @@
-# Casa Pampa — Perfumería de autor
+Casa Pampa
 
-Sitio de una marca argentina de perfumes de autor, hecho con HTML, CSS y JavaScript puro (sin frameworks ni dependencias).
+Sitio web de Casa Pampa, una perfumería de autor argentina. Las fórmulas se crean en Grasse (Francia), se maceran en un taller de Palermo, Buenos Aires, y usan materias primas del país: palo santo del Chaco, jazmín del país, limón de Tucumán y mburucuyá de Misiones. Se fabrican en tandas de 300 frascos.
 
-## Cómo abrirlo
+Sitio publicado: https://rivaroliramiro08.github.io/Sitio-web/
 
-Podés abrir `index.html` directamente en el navegador. Para que el carrito, las fuentes y el SEO funcionen óptimo, conviene levantar un servidor local:
+Qué hay en la página
 
-```bash
-python -m http.server 8000
-```
+Barra superior y menú. Aviso de envío gratis desde $150.000 y 3 cuotas sin interés. Menú con cuatro secciones: Colección, Origen, Envíos y Preguntas. Ícono del carrito con contador.
 
-Después entrá a `http://localhost:8000`. Si no tenés Python, cualquier servidor estático sirve (por ejemplo la extensión Live Server de VS Code).
+Inicio. Título "Perfume que huele a nosotros" y tres datos de la marca: 8 semanas de maceración, 300 frascos por tanda y envío en 24 h en CABA.
 
-## Archivos
+Colección. Se presenta como "nueve formas de estar en algún lado". Tiene filtros por familia (Todas, Cítricos, Florales, Amaderados, Intensos). Entre los perfumes que aparecen en el sitio están Oro de Salta, Palo Santo, Jazmín Criollo, Sal del Plata y Cuero.
 
-- `index.html` — estructura y contenido de todas las secciones.
-- `styles.css` — diseño, paleta, tipografía, botellas ilustradas y responsive.
-- `script.js` — catálogo, filtros, carrito, ficha de producto, envíos y animaciones.
-- `assets/favicon.svg` — ícono del sitio.
-- `robots.txt` — configuración para buscadores (útil al publicar el sitio).
+Oro de Salta (edición limitada). Extrait de Parfum de 100 ml con azafrán, palo santo y ámbar. Concentración del 32 %, 120 frascos numerados a mano, $480.000. Se puede pagar en 3 cuotas sin interés y agregar al carrito.
 
-## Cómo agregar tus fotos
+Origen. Explica el recorrido en cuatro pasos: la nariz (Grasse), el taller (Palermo), la materia prima (Chaco, Tucumán, Misiones) y la entrega. Dice que los concentrados maceran entre ocho y nueve meses y que el vidrio es reciclable y no se testea en animales.
 
-Las botellas doradas, verdes y rosadas que se ven hoy son ilustraciones hechas en CSS. Cuando tengas las fotos:
+Envíos y retiro.
 
-1. Guardalas en la carpeta `assets/` (por ejemplo `assets/pampa-humeda.jpg`).
-2. En `script.js`, buscá el producto dentro del array `PRODUCTS` y completá la propiedad `image`:
+Retiro gratis en el showroom: Gorriti 4800, Palermo, jueves a sábado de 12 a 19 h.
+CABA en moto: $7.900, llega en 24 a 48 h hábiles. Los pedidos hechos antes de las 15 h salen el mismo día.
+Todo el país por Correo Argentino: $13.500, 3 a 6 días hábiles.
+Compras desde $150.000: envío gratis.
 
-```js
-{
-  id: 'pampa-humeda',
-  name: 'Pampa Húmeda',
-  ...
-  image: 'assets/pampa-humeda.jpg'
-}
-```
+Hay una calculadora donde se elige la provincia (y opcionalmente el código postal) y muestra el costo y el tiempo estimado.
 
-La foto reemplaza automáticamente a la botella en la tarjeta, el carrito y la ficha del producto. Para la foto principal del hero, en `index.html` buscá el comentario `FOTO HERO` y reemplazá el bloque `.hero__stage` por:
+Reseñas. Puntaje de 4,9 sobre 5 con 312 reseñas y tres comentarios de clientes.
 
-```html
-<div class="hero__stage">
-  <img class="hero__photo" src="assets/hero.jpg" alt="Oro de Salta, edición limitada">
-</div>
-```
+Preguntas frecuentes. Seis preguntas que se despliegan al hacer clic:
 
-> Para que esa foto se vea bien, agregá en `styles.css`:
-> `.hero__photo { width: 100%; height: 100%; object-fit: cover; border-radius: 999px 999px 22px 22px; }`
+si los perfumes son originales o réplicas (son propios)
+cuánto dura en la piel (Eau de Parfum de 6 a 9 horas, Extrait de 10 a 14)
+si se puede probar antes de comprar (en el showroom, o con un set de 5 muestras de 2 ml por $24.000 que se descuenta de la primera compra)
+cómo se aplica y se conserva
+cambios y devoluciones (30 días con el frasco sin abrir)
+envíos al exterior (por ahora solo Argentina)
 
-## Cómo cambiar precios y textos
+Newsletter. Un mail por mes y 10 % de descuento en la primera compra.
 
-- **Precios:** en `script.js`, propiedad `price` de cada producto. Están en pesos argentinos, sin decimales.
-- **Nombres, notas y descripciones:** en el mismo array `PRODUCTS`.
-- **Costo de envío:** objeto `SHIPPING` (carrito) y `ZONES` (calculadora por provincia), también en `script.js`.
-- **Umbral de envío gratis:** constante `FREE_SHIPPING` (hoy `150000`).
-- **WhatsApp, mail y dirección:** en `index.html`, dentro del footer y del menú móvil. Hay un número de ejemplo (`5491100000000`) que conviene reemplazar.
+Carrito. Panel lateral con subtotal, envío y total. Se paga con Mercado Pago o transferencia.
 
-## Qué incluye
+Pie de página. Dirección del showroom, mail (hola@casapampa.com.ar), WhatsApp, Instagram, TikTok y medios de pago.
 
-- Catálogo de 9 fragancias con filtros por familia olfativa.
-- Carrito lateral con cantidades, persistencia en `localStorage`, subtotal, envío y total.
-- Envío gratis automático desde $150.000.
-- Calculadora de envíos por provincia.
-- Ficha de producto en modal.
-- Sección de origen (Grasse → Palermo → materias primas argentinas).
-- Newsletter, preguntas frecuentes, reseñas y footer.
-- Diseño responsive, animaciones suaves y respeto por `prefers-reduced-motion`.
+Tecnologías
 
-## Nota
+HTML, CSS y JavaScript. Se publica con GitHub Pages.
 
-El checkout es una demostración: al finalizar compra muestra un aviso para conectar Mercado Pago, transferencia o WhatsApp. No procesa pagos reales.
+Cómo verlo en tu compu
+
+Clonás el repositorio y abrís index.html en el navegador:
+
+git clone https://github.com/rivaroliramiro08/Sitio-web.git
+Autor
+
+Ramiro Rivaroli
