@@ -169,6 +169,25 @@ Agregá filas en `reviews`. `published` controla si se ve o no. `initials` es lo
 
 ---
 
+## Login de administración (stock)
+
+Agregué un panel **“Administrar tienda”** (link abajo en el footer) para que puedas cambiar el stock desde la web.
+
+### Configuración (una sola vez)
+1. Ejecutá el `supabase/schema.sql` actualizado (crea la tabla `admins` y los permisos).
+2. En Supabase → **Authentication → Users → Add user** creá tu usuario (email + contraseña).
+3. En Supabase → **SQL Editor** ejecutá (con tu email):
+
+```sql
+insert into public.admins (user_id, email)
+select id, email from auth.users where email = 'TU-EMAIL@ejemplo.com'
+on conflict (user_id) do nothing;
+```
+
+4. Entrá a la web, tocá **Administrar tienda**, iniciá sesión y cambiá el stock (0 a 300). Al guardar se actualiza en Supabase y se refleja en la tienda.
+
+> Nota: por seguridad, solo los usuarios que estén en la tabla `admins` pueden modificar productos/stock.
+
 ## Problemas frecuentes
 
 **“Falta conectar Supabase. Revisá supabase-config.js.”**

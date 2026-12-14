@@ -249,6 +249,38 @@ $$;
 revoke all on function public.place_order(text,text,text,text,text,text,text,text,text,text,integer,integer,integer,jsonb,text,text) from public;
 grant execute on function public.place_order(text,text,text,text,text,text,text,text,text,text,integer,integer,integer,jsonb,text,text) to anon, authenticated;
 
+-- ------------------------------------------------------------
+-- 9. Administración (login para gestionar stock)
+-- ------------------------------------------------------------
+create table if not exists public.admins (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  email   text,
+  created_at timestamptz not null default now()
+);
+
+alter table public.admins enable row level security;
+
+drop policy if exists "admins_read_own" on public.admins;
+create policy "admins_read_own" on public.admins
+  for select using (auth.uid() = user_id);
+
+-- Solo administradores pueden actualizar productos (stock/precio/etc).
+drop policy if exists "admins_update_products" on public.products;
+create policy "admins_update_products" on public.products
+  for update
+  using (exists (select 1 from public.admins a where a.user_id = auth.uid()))
+  with check (exists (select 1 from public.admins a where a.user_id = auth.uid()));
+
+grant select on public.admins to authenticated;
+grant update (name, label, family, category, price, ml, conc, notes, description, badge, badge_gold, image, palette, stock, active, sort_order)
+  on public.products to authenticated;
+
+-- IMPORTANTE: después de crear tu usuario en Authentication > Users,
+-- ejecutá esto (reemplazá el email):
+-- insert into public.admins (user_id, email)
+-- select id, email from auth.users where email = 'TU-EMAIL@ejemplo.com'
+-- on conflict (user_id) do nothing;
+
 -- ============================================================
 -- 7. Datos iniciales del catálogo
 --    Si volvés a ejecutar el archivo, no se sobrescribe nada.

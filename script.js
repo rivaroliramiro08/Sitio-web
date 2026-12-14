@@ -277,6 +277,15 @@ const reviewsGridEl = $('#reviews-grid');
 const checkoutModalEl = $('#checkout-modal');
 const checkoutFormEl = $('#checkout-form');
 const checkoutSuccessEl = $('[data-checkout-success]');
+const adminModalEl = $('#admin-modal');
+const adminLoginForm = $('#admin-login-form');
+const adminPanelEl = $('[data-admin-panel]');
+const adminListEl = $('[data-admin-stock-list]');
+const adminStatusEl = $('[data-admin-status]');
+const adminMetaEl = $('[data-admin-meta]');
+const adminLogoutBtn = $('[data-admin-logout]');
+
+let adminUser = null;
 
 /* ---------------------------------------------------------
    4. Render de productos
@@ -624,6 +633,7 @@ function syncScrollLock() {
   const locked = document.body.classList.contains('cart-open')
     || document.body.classList.contains('modal-open')
     || document.body.classList.contains('checkout-open')
+    || document.body.classList.contains('admin-open')
     || document.body.classList.contains('nav-open');
   document.body.classList.toggle('is-locked', locked);
 }
@@ -729,7 +739,27 @@ function openCheckout() {
   checkoutLastFocused = document.activeElement;
   closeCart();
 
-  if (checkoutFormEl) {
+  
+/* ---------------------------------------------------------
+   8.c Admin: login y stock
+--------------------------------------------------------- */
+
+if (adminLoginForm) {
+  adminLoginForm.addEventListener('submit', handleAdminLogin);
+}
+
+if (adminLogoutBtn) {
+  adminLogoutBtn.addEventListener('click', handleAdminLogout);
+}
+
+document.addEventListener('click', (event) => {
+  const saveBtn = event.target.closest('[data-save-stock]');
+  if (saveBtn) {
+    saveProductStock(saveBtn.dataset.saveStock);
+  }
+});
+
+if (checkoutFormEl) {
     checkoutFormEl.reset();
     checkoutFormEl.hidden = false;
   }
@@ -770,6 +800,188 @@ function closeCheckout() {
   if (checkoutLastFocused && document.contains(checkoutLastFocused)) {
     checkoutLastFocused.focus({ preventScroll: true });
   }
+}
+
+/* ---------------------------------------------------------
+   Admin / Stock
+--------------------------------------------------------- */
+
+function setAdminStatus(message, isError = false) {
+  if (!adminStatusEl) return;
+  adminStatusEl.textContent = message || '';
+  adminStatusEl.classList.toggle('is-error', Boolean(isError));
+}
+
+function renderAdminStock() {
+  if (!adminListEl) return;
+  adminListEl.innerHTML = PRODUCTS.map((product) => {
+    const stock = normalizeStock(product.stock);
+    return `
+      <div class="admin-stock-row" data-stock-row="${product.id}">
+        <div class="admin-stock-row__info">
+          <strong>${escapeHtml(product.name)}</strong>
+          <span>${product.ml} ml · ${escapeHtml(product.family)}</span>
+        </div>
+        <div class="admin-stock-row__controls">
+          <label class="sr-only" for="stock-${product.id}">Stock de ${escapeHtml(product.name)}</label>
+          <input id="stock-${product.id}" class="admin-stock-input" type="number" min="0" max="300" step="1" value="${stock}">
+          <button class="btn btn--dark admin-stock-save" type="button" data-save-stock="${product.id}">Guardar</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+async function refreshAdminSession() {
+  if (!db) {
+    adminUser = null;
+    return null;
+  }
+  const { data } = await db.auth.getSession();
+  adminUser = data && data.session ? data.session.user : null;
+  return adminUser;
+}
+
+async function isCurrentUserAdmin() {
+  if (!db || !adminUser) return false;
+  const { data, error } = await db
+    .from('admins')
+    .select('user_id')
+    .eq('user_id', adminUser.id)
+    .maybeSingle();
+  if (error) return false;
+  return Boolean(data);
+}
+
+async function syncAdminUI() {
+  if (!adminLoginForm || !adminPanelEl) return;
+  await refreshAdminSession();
+
+  if (!adminUser) {
+    adminLoginForm.hidden = false;
+    adminPanelEl.hidden = true;
+    if (adminLogoutBtn) adminLogoutBtn.hidden = true;
+    if (adminMetaEl) adminMetaEl.textContent = '';
+    setAdminStatus('');
+    return;
+  }
+
+  const allowed = await isCurrentUserAdmin();
+  if (!allowed) {
+    adminLoginForm.hidden = true;
+    adminPanelEl.hidden = true;
+    if (adminLogoutBtn) adminLogoutBtn.hidden = false;
+    if (adminMetaEl) adminMetaEl.textContent = adminUser.email || '';
+    setAdminStatus('Ingresaste, pero este usuario no tiene permisos de administrador. Pedile al dueño que te agregue en la tabla "admins" de Supabase.', true);
+    return;
+  }
+
+  adminLoginForm.hidden = true;
+  adminPanelEl.hidden = false;
+  if (adminLogoutBtn) adminLogoutBtn.hidden = false;
+  if (adminMetaEl) adminMetaEl.textContent = `Sesión: ${adminUser.email || 'administrador'}`;
+  setAdminStatus('Podés cambiar el stock (0 a 300) y guardar.');
+  renderAdminStock();
+}
+
+async function openAdmin() {
+  if (!adminModalEl) return;
+  if (!db) {
+    showToast('Configurá Supabase para usar el panel de administración.');
+    return;
+  }
+  lastFocused = document.activeElement;
+  adminModalEl.removeAttribute('inert');
+  document.body.classList.add('admin-open');
+  adminModalEl.setAttribute('aria-hidden', 'false');
+  syncScrollLock();
+  await syncAdminUI();
+  window.setTimeout(() => {
+    if (!document.body.classList.contains('admin-open')) return;
+    const target = adminLoginForm && !adminLoginForm.hidden ? $('#admin-email') : adminModalEl.querySelector('[data-close-admin]');
+    if (target) target.focus({ preventScroll: true });
+  }, 150);
+}
+
+function closeAdmin() {
+  if (!document.body.classList.contains('admin-open')) return;
+  document.body.classList.remove('admin-open');
+  if (adminModalEl) {
+    adminModalEl.setAttribute('aria-hidden', 'true');
+    adminModalEl.setAttribute('inert', '');
+  }
+  syncScrollLock();
+  if (lastFocused && document.contains(lastFocused)) {
+    lastFocused.focus({ preventScroll: true });
+  }
+}
+
+async function handleAdminLogin(event) {
+  event.preventDefault();
+  if (!db || !adminLoginForm) return;
+  if (!adminLoginForm.checkValidity()) {
+    adminLoginForm.reportValidity();
+    return;
+  }
+  const email = ($('#admin-email')?.value || '').trim();
+  const password = ($('#admin-password')?.value || '').trim();
+  const submit = adminLoginForm.querySelector('button[type="submit"]');
+  if (submit) submit.disabled = true;
+  setAdminStatus('Ingresando...');
+
+  const { error } = await db.auth.signInWithPassword({ email, password });
+  if (submit) submit.disabled = false;
+
+  if (error) {
+    console.error('[Casa Pampa] Login admin falló.', error);
+    setAdminStatus('No se pudo iniciar sesión. Revisá el email y la contraseña.', true);
+    return;
+  }
+
+  adminLoginForm.reset();
+  await syncAdminUI();
+  showToast('Sesión iniciada.');
+}
+
+async function handleAdminLogout() {
+  if (!db) return;
+  await db.auth.signOut();
+  adminUser = null;
+  await syncAdminUI();
+  showToast('Sesión cerrada.');
+}
+
+async function saveProductStock(id) {
+  if (!db) return;
+  const input = document.getElementById(`stock-${id}`);
+  if (!input) return;
+  const value = Math.max(0, Math.min(300, Math.round(Number(input.value))));
+  input.value = String(value);
+
+  const btn = document.querySelector(`[data-save-stock="${id}"]`);
+  if (btn) btn.disabled = true;
+  setAdminStatus('Guardando stock...');
+
+  const { error } = await db
+    .from('products')
+    .update({ stock: value })
+    .eq('id', id);
+
+  if (btn) btn.disabled = false;
+
+  if (error) {
+    console.error('[Casa Pampa] No se pudo actualizar stock.', error);
+    setAdminStatus('No se pudo guardar. Verificá que tu usuario sea administrador y que hayas ejecutado el SQL de stock/admin en Supabase.', true);
+    showToast('No se pudo guardar el stock.');
+    return;
+  }
+
+  const product = PRODUCTS.find((p) => p.id === id);
+  if (product) product.stock = value;
+  renderProducts();
+  renderCart();
+  renderAdminStock();
+  setAdminStatus(`Stock de ${product ? product.name : id} actualizado a ${value}.`);
+  showToast('Stock actualizado.');
 }
 
 function toggleNav() {
@@ -890,6 +1102,18 @@ document.addEventListener('click', (event) => {
     return;
   }
 
+  const openAdminButton = event.target.closest('[data-open-admin]');
+  if (openAdminButton) {
+    openAdmin();
+    return;
+  }
+
+  const closeAdminButton = event.target.closest('[data-close-admin]');
+  if (closeAdminButton) {
+    closeAdmin();
+    return;
+  }
+
   if (event.target.closest('[data-nav-link]')) {
     closeNav();
   }
@@ -897,7 +1121,9 @@ document.addEventListener('click', (event) => {
 
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
-  if (document.body.classList.contains('checkout-open')) {
+  if (document.body.classList.contains('admin-open')) {
+    closeAdmin();
+  } else if (document.body.classList.contains('checkout-open')) {
     closeCheckout();
   } else if (document.body.classList.contains('modal-open')) {
     closeModal();
