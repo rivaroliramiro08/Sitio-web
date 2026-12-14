@@ -351,7 +351,7 @@
           <p class="section-head__note"><span class="stars" aria-hidden="true">★★★★★</span><br>4,9 de 5 · 312 reseñas verificadas</p>
         </div>
 
-        <div class="reviews__grid">
+        <div class="reviews__grid" id="reviews-grid">
           <blockquote class="review" data-reveal>
             <p class="review__text">“Compré Palo Santo sin probarlo y me arrepentí de no haber llevado dos. Es la primera vez que un perfume me hace acordar a un lugar y no a otra persona.”</p>
             <footer><span class="review__avatar">MR</span><div><strong>Malena R.</strong><span>Palermo · Palo Santo</span></div></footer>
@@ -533,8 +533,83 @@
     </div>
   </div>
 
+  <!-- ===================== FINALIZAR COMPRA ===================== -->
+  <div class="modal modal--checkout" id="checkout-modal" aria-hidden="true" inert>
+    <div class="modal__scrim" data-close-checkout></div>
+    <div class="modal__dialog modal__dialog--checkout" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+      <button class="modal__close" type="button" data-close-checkout aria-label="Cerrar checkout">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+
+      <div class="checkout">
+        <header class="checkout__head">
+          <p class="eyebrow">Finalizar compra</p>
+          <h2 class="display checkout__title" id="checkout-title">Tus datos</h2>
+          <p class="checkout__summary" data-checkout-summary></p>
+        </header>
+
+        <form class="checkout__form" id="checkout-form" novalidate>
+          <div class="field">
+            <label for="co-name">Nombre y apellido</label>
+            <input id="co-name" name="name" type="text" autocomplete="name" required placeholder="Malena Rodríguez">
+          </div>
+
+          <div class="field">
+            <label for="co-email">Email</label>
+            <input id="co-email" name="email" type="email" autocomplete="email" required placeholder="tu@email.com">
+          </div>
+
+          <div class="field">
+            <label for="co-phone">Teléfono <small>(opcional)</small></label>
+            <input id="co-phone" name="phone" type="tel" autocomplete="tel" placeholder="11 2345 6789">
+          </div>
+
+          <div class="field">
+            <label for="co-province">Provincia o jurisdicción</label>
+            <select id="co-province" name="province" required>
+              <option value="">Elegí una opción</option>
+              <option value="caba">Ciudad de Buenos Aires</option>
+              <option value="gba">Buenos Aires · GBA</option>
+              <option value="bsas">Buenos Aires · interior</option>
+              <option value="centro">Córdoba, Santa Fe o Entre Ríos</option>
+              <option value="cuyo">Mendoza, San Juan o San Luis</option>
+              <option value="noa">Salta, Tucumán, Jujuy o Santiago</option>
+              <option value="nea">Misiones, Corrientes o Chaco</option>
+              <option value="patagonia">Neuquén, Río Negro, Chubut o Santa Cruz</option>
+              <option value="tierra">Tierra del Fuego</option>
+            </select>
+          </div>
+
+          <div class="field field--full">
+            <label for="co-address">Dirección</label>
+            <input id="co-address" name="address" type="text" autocomplete="street-address" required placeholder="Calle, número, piso y depto">
+          </div>
+
+          <div class="field">
+            <label for="co-city">Localidad</label>
+            <input id="co-city" name="city" type="text" autocomplete="address-level2" required placeholder="Palermo">
+          </div>
+
+          <div class="field">
+            <label for="co-zip">Código postal <small>(opcional)</small></label>
+            <input id="co-zip" name="zip" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="postal-code" placeholder="1425">
+          </div>
+
+          <div class="field field--full">
+            <button class="btn btn--dark btn--block" type="submit" data-checkout-submit>Confirmar pedido <span class="arrow">→</span></button>
+            <p class="checkout__note">Registramos el pedido y te escribimos para coordinar el pago (Mercado Pago o transferencia) y la entrega. Envío gratis desde $150.000.</p>
+          </div>
+        </form>
+
+        <div class="checkout-success" data-checkout-success hidden></div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" data-toast role="status" aria-live="polite"></div>
 
+  <script src="supabase-config.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>

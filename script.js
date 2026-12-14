@@ -154,6 +154,34 @@ const FREE_SHIPPING = 150000;
 const STORAGE_KEY = 'casapampa-cart-v1';
 const MAX_QTY = 9;
 
+/* ---------------------------------------------------------
+   Supabase
+   Completá supabase-config.js con la URL y la anon key del
+   proyecto. Si no está configurado (o falla la carga), el
+   sitio sigue funcionando con los datos locales de arriba.
+--------------------------------------------------------- */
+
+const SUPABASE_CONFIG = window.CASAPAMPA_SUPABASE || {};
+const SUPABASE_URL = String(SUPABASE_CONFIG.url || '').trim();
+const SUPABASE_ANON_KEY = String(SUPABASE_CONFIG.anonKey || '').trim();
+
+const SUPABASE_READY = Boolean(
+  SUPABASE_URL
+  && SUPABASE_ANON_KEY
+  && !/TU-PROYECTO/i.test(SUPABASE_URL)
+  && !/TU-ANON/i.test(SUPABASE_ANON_KEY)
+  && window.supabase
+  && typeof window.supabase.createClient === 'function'
+);
+
+const db = SUPABASE_READY
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
+
+if (!db) {
+  console.info('[Casa Pampa] Supabase sin configurar: se usan los datos locales de demostración.');
+}
+
 const SHIPPING = {
   retiro: { label: 'Retiro en showroom (Palermo)', cost: 0, time: 'Jueves a sábado, 12 a 19 h' },
   caba: { label: 'CABA · moto', cost: 7900, time: '24 a 48 h' },
@@ -182,6 +210,12 @@ const $ = (sel, ctx = document) => ctx.querySelector(sel);
 const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
 const money = (n) => '$' + Math.round(n).toLocaleString('es-AR');
+
+const createOrderCode = () => {
+  const stamp = Date.now().toString(36).toUpperCase().slice(-5);
+  const random = Math.random().toString(36).toUpperCase().slice(2, 5);
+  return `CP-${stamp}${random}`;
+};
 
 const escapeHtml = (str) => String(str).replace(/[&<>"']/g, (c) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -212,6 +246,8 @@ let selectedShipping = 'caba';
 let activeFilter = 'todos';
 let currentProduct = null;
 let lastFocused = null;
+let checkoutLastFocused = null;
+let checkoutSubmitting = false;
 let toastTimer = null;
 
 const cartEl = $('.cart');
@@ -221,6 +257,10 @@ const gridEl = $('#product-grid');
 const modalEl = $('#modal');
 const toastEl = $('[data-toast]');
 const mobileNav = $('#mobile-nav');
+const reviewsGridEl = $('#reviews-grid');
+const checkoutModalEl = $('#checkout-modal');
+const checkoutFormEl = $('#checkout-form');
+const checkoutSuccessEl = $('[data-checkout-success]');
 
 /* ---------------------------------------------------------
    4. Render de productos
@@ -284,6 +324,108 @@ function renderProducts() {
 
   gridEl.innerHTML = list.map((product, index) => cardMarkup(product, index)).join('');
   observeReveals(gridEl);
+}
+
+/* ---------------------------------------------------------
+   4.b Catálogo y reseñas desde Supabase
+--------------------------------------------------------- */
+
+function mapProductRow(row) {
+  let palette = row.palette;
+  if (typeof palette === 'string') {
+    try {
+      palette = JSON.parse(palette);
+    } catch (error) {
+      palette = {};
+    }
+  }
+  palette = palette || {};
+
+  return {
+    id: row.id,
+    name: row.name,
+    label: row.label,
+    family: row.family,
+    category: row.category,
+    price: Number(row.price) || 0,
+    ml: Number(row.ml) || 50,
+    conc: row.conc || 'Eau de Parfum',
+    notes: Array.isArray(row.notes) ? row.notes : [],
+    desc: row.description || '',
+    badge: row.badge || null,
+    badgeGold: Boolean(row.badge_gold),
+    image: row.image || null,
+    palette: {
+      a: palette.a || '#d8c7a3',
+      b: palette.b || '#8a6b3f',
+      cap: palette.cap || '#3b2c1b',
+      bg: palette.bg || '#efe7d8',
+      glow: palette.glow || '#e8dcc4'
+    }
+  };
+}
+
+async function loadProductsFromDb() {
+  if (!db) return;
+
+  try {
+    const { data, error } = await db
+      .from('products')
+      .select('*')
+      .eq('active', true)
+      .order('sort_order', { ascending: true });
+
+    if (error) throw error;
+    if (!Array.isArray(data) || data.length === 0) return;
+
+    PRODUCTS.splice(0, PRODUCTS.length, ...data.map(mapProductRow));
+
+    // Si un producto guardado en el carrito ya no existe, lo sacamos.
+    cart = cart.filter((item) => PRODUCTS.some((product) => product.id === item.id));
+    saveCart();
+
+    renderProducts();
+    renderCart();
+  } catch (error) {
+    console.warn('[Casa Pampa] No se pudo cargar el catálogo desde Supabase.', error);
+  }
+}
+
+function reviewMarkup(review) {
+  const name = review.name || 'Cliente';
+  const initials = review.initials
+    || name.split(/\s+/).map((word) => word.charAt(0)).join('').slice(0, 2);
+  const meta = [review.location, review.product].filter(Boolean).join(' · ');
+
+  return `
+    <blockquote class="review" data-reveal>
+      <p class="review__text">“${escapeHtml(review.body || '')}”</p>
+      <footer>
+        <span class="review__avatar">${escapeHtml(initials.toUpperCase())}</span>
+        <div><strong>${escapeHtml(name)}</strong><span>${escapeHtml(meta)}</span></div>
+      </footer>
+    </blockquote>`;
+}
+
+async function loadReviewsFromDb() {
+  if (!db || !reviewsGridEl) return;
+
+  try {
+    const { data, error } = await db
+      .from('reviews')
+      .select('*')
+      .eq('published', true)
+      .order('created_at', { ascending: false })
+      .limit(6);
+
+    if (error) throw error;
+    if (!Array.isArray(data) || data.length === 0) return;
+
+    reviewsGridEl.innerHTML = data.map(reviewMarkup).join('');
+    observeReveals(reviewsGridEl);
+  } catch (error) {
+    console.warn('[Casa Pampa] No se pudieron cargar las reseñas desde Supabase.', error);
+  }
 }
 
 /* ---------------------------------------------------------
@@ -448,6 +590,7 @@ function removeItem(id) {
 function syncScrollLock() {
   const locked = document.body.classList.contains('cart-open')
     || document.body.classList.contains('modal-open')
+    || document.body.classList.contains('checkout-open')
     || document.body.classList.contains('nav-open');
   document.body.classList.toggle('is-locked', locked);
 }
@@ -523,6 +666,67 @@ function closeModal() {
   syncScrollLock();
   if (lastFocused && document.contains(lastFocused)) {
     lastFocused.focus({ preventScroll: true });
+  }
+}
+
+function syncCheckoutRequirements() {
+  const isPickup = selectedShipping === 'retiro';
+  ['#co-province', '#co-city', '#co-address'].forEach((selector) => {
+    const field = $(selector);
+    if (field) field.required = !isPickup;
+  });
+}
+
+function openCheckout() {
+  if (!checkoutModalEl) return;
+  if (cart.length === 0) {
+    showToast('Tu carrito está vacío.');
+    return;
+  }
+
+  checkoutLastFocused = document.activeElement;
+  closeCart();
+
+  if (checkoutFormEl) {
+    checkoutFormEl.reset();
+    checkoutFormEl.hidden = false;
+  }
+  if (checkoutSuccessEl) {
+    checkoutSuccessEl.hidden = true;
+    checkoutSuccessEl.innerHTML = '';
+  }
+
+  const summary = $('[data-checkout-summary]');
+  if (summary) {
+    const count = cartCount();
+    const method = SHIPPING[selectedShipping] ? SHIPPING[selectedShipping].label : 'Envío';
+    summary.textContent = `${count} ${count === 1 ? 'producto' : 'productos'} · ${money(cartSubtotal() + shippingCost())} · ${method}`;
+  }
+
+  syncCheckoutRequirements();
+
+  checkoutModalEl.removeAttribute('inert');
+  document.body.classList.add('checkout-open');
+  checkoutModalEl.setAttribute('aria-hidden', 'false');
+  syncScrollLock();
+
+  window.setTimeout(() => {
+    if (!document.body.classList.contains('checkout-open')) return;
+    const firstField = $('#co-name');
+    if (firstField) firstField.focus({ preventScroll: true });
+  }, 250);
+}
+
+function closeCheckout() {
+  if (!document.body.classList.contains('checkout-open')) return;
+  document.body.classList.remove('checkout-open');
+  if (checkoutModalEl) {
+    checkoutModalEl.setAttribute('aria-hidden', 'true');
+    checkoutModalEl.setAttribute('inert', '');
+  }
+  syncScrollLock();
+  if (checkoutLastFocused && document.contains(checkoutLastFocused)) {
+    checkoutLastFocused.focus({ preventScroll: true });
   }
 }
 
@@ -634,12 +838,13 @@ document.addEventListener('click', (event) => {
 
   const checkoutButton = event.target.closest('[data-checkout]');
   if (checkoutButton) {
-    if (cart.length === 0) {
-      showToast('Tu carrito está vacío.');
-      return;
-    }
-    const method = SHIPPING[selectedShipping] ? SHIPPING[selectedShipping].label : 'Envío';
-    showToast(`Pedido de demo por ${money(cartSubtotal() + shippingCost())} · ${method}. Conectá tu checkout para cobrar.`);
+    openCheckout();
+    return;
+  }
+
+  const closeCheckoutButton = event.target.closest('[data-close-checkout]');
+  if (closeCheckoutButton) {
+    closeCheckout();
     return;
   }
 
@@ -650,7 +855,9 @@ document.addEventListener('click', (event) => {
 
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
-  if (document.body.classList.contains('modal-open')) {
+  if (document.body.classList.contains('checkout-open')) {
+    closeCheckout();
+  } else if (document.body.classList.contains('modal-open')) {
     closeModal();
   } else if (document.body.classList.contains('cart-open')) {
     closeCart();
@@ -680,7 +887,7 @@ $$('[data-filter]').forEach((button) => {
 
 const newsletterForm = $('[data-newsletter]');
 if (newsletterForm) {
-  newsletterForm.addEventListener('submit', (event) => {
+  newsletterForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     const input = $('#email');
     const email = input ? input.value.trim() : '';
@@ -691,8 +898,134 @@ if (newsletterForm) {
       return;
     }
 
+    if (!db) {
+      showToast('Falta conectar Supabase. Revisá supabase-config.js.');
+      return;
+    }
+
+    const submitButton = newsletterForm.querySelector('button[type="submit"]');
+    if (submitButton) submitButton.disabled = true;
+
+    const { error } = await db.from('subscribers').insert({ email });
+
+    if (submitButton) submitButton.disabled = false;
+
+    if (error && error.code !== '23505') {
+      console.error('[Casa Pampa] No se pudo guardar el suscriptor.', error);
+      showToast('No pudimos guardar tu mail. Probá de nuevo en un rato.');
+      return;
+    }
+
     newsletterForm.innerHTML = `<p class="newsletter__ok">Listo. Te mandamos el cupón de 10 % a <strong>${escapeHtml(email)}</strong>. Revisá spam si no aparece.</p>`;
-    showToast('Te sumaste a la carta de Casa Pampa.');
+    showToast(error ? 'Ya estabas en la carta de Casa Pampa.' : 'Te sumaste a la carta de Casa Pampa.');
+  });
+}
+
+/* ---------------------------------------------------------
+   8.b Checkout: guardar pedido en Supabase
+--------------------------------------------------------- */
+
+if (checkoutFormEl) {
+  checkoutFormEl.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    if (checkoutSubmitting || cart.length === 0) return;
+
+    if (!checkoutFormEl.checkValidity()) {
+      checkoutFormEl.reportValidity();
+      return;
+    }
+
+    if (!db) {
+      showToast('Falta conectar Supabase. Revisá supabase-config.js.');
+      return;
+    }
+
+    const value = (selector) => {
+      const field = $(selector);
+      return field ? field.value.trim() : '';
+    };
+
+    const name = value('#co-name');
+    const email = value('#co-email').toLowerCase();
+    const phone = value('#co-phone');
+    const province = value('#co-province');
+    const city = value('#co-city');
+    const address = value('#co-address');
+    const zip = value('#co-zip');
+
+    const subtotal = cartSubtotal();
+    const shipping = shippingCost();
+    const total = subtotal + shipping;
+    const method = SHIPPING[selectedShipping];
+    const code = createOrderCode();
+
+    const items = cart.map((item) => {
+      const product = PRODUCTS.find((p) => p.id === item.id);
+      return {
+        id: item.id,
+        name: product ? product.name : item.id,
+        qty: item.qty,
+        price: product ? product.price : 0,
+        subtotal: product ? product.price * item.qty : 0
+      };
+    });
+
+    const submitButton = checkoutFormEl.querySelector('[data-checkout-submit]');
+    const originalLabel = submitButton ? submitButton.innerHTML : '';
+    checkoutSubmitting = true;
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = 'Registrando…';
+    }
+
+    const { error } = await db.from('orders').insert({
+      code,
+      customer_name: name,
+      email,
+      phone: phone || null,
+      province: province || null,
+      city: city || null,
+      address: address || null,
+      zip: zip || null,
+      shipping_method: selectedShipping,
+      shipping_label: method ? method.label : null,
+      subtotal,
+      shipping_cost: shipping,
+      total,
+      items
+    });
+
+    checkoutSubmitting = false;
+    if (submitButton) {
+      submitButton.disabled = false;
+      submitButton.innerHTML = originalLabel;
+    }
+
+    if (error) {
+      console.error('[Casa Pampa] No se pudo registrar el pedido.', error);
+      showToast('No pudimos registrar el pedido. Probá de nuevo.');
+      return;
+    }
+
+    cart = [];
+    saveCart();
+    renderCart();
+
+    checkoutFormEl.hidden = true;
+    if (checkoutSuccessEl) {
+      checkoutSuccessEl.hidden = false;
+      checkoutSuccessEl.innerHTML = `
+        <p class="eyebrow">Pedido registrado</p>
+        <h3 class="display">¡Gracias, ${escapeHtml(name.split(' ')[0])}!</h3>
+        <p>Guardamos tu pedido con el código <strong>${code}</strong> y te vamos a escribir a ${escapeHtml(email)} para coordinar el pago y la entrega.</p>
+        <span class="checkout__code">${code}</span>
+        <button class="btn btn--dark btn--block" type="button" data-close-checkout>Cerrar</button>`;
+      const closeButton = checkoutSuccessEl.querySelector('[data-close-checkout]');
+      if (closeButton) closeButton.focus({ preventScroll: true });
+    }
+
+    showToast(`Pedido ${code} registrado. Te escribimos por mail.`);
   });
 }
 
@@ -786,3 +1119,8 @@ function observeReveals(root = document) {
 renderProducts();
 renderCart();
 observeReveals();
+
+/* Datos remotos: si Supabase está configurado, reemplazan
+   el catálogo y las reseñas locales sin bloquear el render. */
+loadProductsFromDb();
+loadReviewsFromDb();
