@@ -51,6 +51,6 @@ Cómo verlo en tu compu
 Clonás el repositorio y abrís index.html en el navegador:
 
 git clone https://github.com/rivaroliramiro08/Sitio-web.git
-Autor
 
+Autor:
 Ramiro Rivaroli
