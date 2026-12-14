@@ -19,11 +19,11 @@ El sitio está publicado con **GitHub Pages**.
 - **Edición limitada destacada:** *Oro de Salta* (Extrait de Parfum, 100 ml, 120 frascos numerados).
 - **Sección "Origen":** el recorrido del perfume de Grasse (Francia) → Palermo (CABA) → materias primas argentinas → tu casa.
 - **Envíos y retiro:** retiro en showroom, moto en CABA y Correo Argentino al resto del país, con **calculadora de envío por provincia**.
-- **Carrito de compras** con subtotal, envío y total, y envío gratis a partir de $150.000.
+- **Carrito de compras** con subtotal, envío y total, control de stock y envío gratis a partir de $150.000.
 - **Reseñas** de clientes.
 - **Preguntas frecuentes** en formato acordeón (originalidad, duración, cómo probar, cuidados, devoluciones y envíos al exterior).
 - **Newsletter** con 10 % de descuento en la primera compra.
-- **Datos en Supabase:** catálogo, reseñas, suscriptores del newsletter y pedidos.
+- **Datos en Supabase:** catálogo (con stock), reseñas, suscriptores del newsletter y pedidos.
 - **Accesibilidad:** enlace "Saltar al contenido" y navegación por secciones.
 - **Diseño responsive** para celular, tablet y escritorio.
 

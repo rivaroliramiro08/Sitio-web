@@ -25,6 +25,7 @@ const PRODUCTS = [
     desc: 'El campo después de la lluvia: tierra mojada, pasto alto y un jazmín que aparece recién al final. Fresca, limpia y un poco melancólica, como volver a un lugar que ya no existe igual.',
     badge: 'Más vendido',
     image: null,
+    stock: 300,
     palette: { a: '#b9c78e', b: '#5a6a3d', cap: '#39412a', bg: '#e9ead9', glow: '#d9dfb9' }
   },
   {
@@ -40,6 +41,7 @@ const PRODUCTS = [
     desc: 'Un cítrico salado para el verano de la costa. Abre con pomelo rosado, se moja en sal marina y termina en un fondo de musgo que queda pegado a la piel como el aire de la playa.',
     badge: null,
     image: null,
+    stock: 300,
     palette: { a: '#a8d5d8', b: '#4b7f8a', cap: '#223b40', bg: '#e0ecec', glow: '#c2e4e6' }
   },
   {
@@ -55,6 +57,7 @@ const PRODUCTS = [
     desc: 'Jazmín nocturno, ámbar y un rastro de vainilla. La fragancia de volver caminando a las tres de la mañana, con la ciudad todavía despierta y el perfume de las plantas en la vereda.',
     badge: null,
     image: null,
+    stock: 300,
     palette: { a: '#d9a9b4', b: '#7a3d55', cap: '#3a1f2a', bg: '#f0e2e5', glow: '#e9c7d0' }
   },
   {
@@ -70,6 +73,7 @@ const PRODUCTS = [
     desc: 'Humo dulce y madera. Palo santo del Chaco, cedro y una pizca de pimienta negra. Abriga sin gritar: es el perfume que te ponés cuando querés que el día baje un cambio.',
     badge: 'Favorito',
     image: null,
+    stock: 300,
     palette: { a: '#d7b184', b: '#7d5428', cap: '#422b12', bg: '#f0e6d6', glow: '#e8d3b5' }
   },
   {
@@ -85,6 +89,7 @@ const PRODUCTS = [
     desc: 'El jazmín del país en su versión más limpia: neroli, hoja de jazmín y almizcle blanco. Un floral que no empalaga y que se lleva igual de bien de día que a la noche.',
     badge: null,
     image: null,
+    stock: 300,
     palette: { a: '#e7e0a2', b: '#8f9a4b', cap: '#394019', bg: '#eef0dd', glow: '#e7ecc3' }
   },
   {
@@ -100,6 +105,7 @@ const PRODUCTS = [
     desc: 'Cuero gastado, incienso y tabaco. Para noches largas y abrigos que guardan historias. Un extrait denso, oscuro y elegante, de esos que se quedan en el cuello de la camisa al día siguiente.',
     badge: null,
     image: null,
+    stock: 300,
     palette: { a: '#b08a6a', b: '#4b3429', cap: '#241812', bg: '#e8ddd4', glow: '#d9c4b6' }
   },
   {
@@ -115,6 +121,7 @@ const PRODUCTS = [
     desc: 'Limón de Tucumán, menta y petit grain. Un chisperío de energía en 30 ml de bolsillo: para la mañana, para el viaje, para cuando necesitás empezar de nuevo a mitad del día.',
     badge: 'Nuevo',
     image: null,
+    stock: 300,
     palette: { a: '#e8e08a', b: '#9aa52f', cap: '#3d4211', bg: '#f2f0d8', glow: '#eeedb7' }
   },
   {
@@ -130,6 +137,7 @@ const PRODUCTS = [
     desc: 'Maracuyá, jazmín y un fondo de almizcle. Frutal, luminoso y un poco salvaje, como la planta que trepa el alambrado en Misiones y se llena de flores cuando nadie mira.',
     badge: null,
     image: null,
+    stock: 300,
     palette: { a: '#e6c46f', b: '#a86c3c', cap: '#4b2b17', bg: '#f3e7d2', glow: '#efd9ae' }
   },
   {
@@ -146,6 +154,7 @@ const PRODUCTS = [
     badge: 'Edición limitada',
     badgeGold: true,
     image: null,
+    stock: 300,
     palette: { a: '#eac47e', b: '#a66d22', cap: '#2e3423', bg: '#f2e6cd', glow: '#f0d7a2' }
   }
 ];
@@ -236,7 +245,14 @@ let cart = [];
 try {
   const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
   if (Array.isArray(saved)) {
-    cart = saved.filter((item) => item && PRODUCTS.some((p) => p.id === item.id) && Number(item.qty) > 0);
+    cart = saved
+      .filter((item) => item && PRODUCTS.some((p) => p.id === item.id) && Number(item.qty) > 0)
+      .map((item) => {
+        const product = PRODUCTS.find((p) => p.id === item.id);
+        const limit = Math.min(MAX_QTY, normalizeStock(product ? product.stock : 0));
+        return { id: item.id, qty: Math.min(limit, Math.round(Number(item.qty))) };
+      })
+      .filter((item) => item.qty > 0);
   }
 } catch (error) {
   cart = [];
@@ -291,8 +307,11 @@ function mediaMarkup(product, eager = false) {
 
 function cardMarkup(product, index) {
   const badgeClass = product.badgeGold ? ' product__badge--gold' : '';
+  const stock = normalizeStock(product.stock);
+  const soldOut = stock <= 0;
+  const stockClass = soldOut ? 'is-out' : stock <= 10 ? 'is-low' : '';
   return `
-    <article class="product" style="--i:${index};">
+    <article class="product${soldOut ? ' is-soldout' : ''}" style="--i:${index};">
       <div class="product__media" style="--bg:${product.palette.bg};--glow:${product.palette.glow};">
         ${product.badge ? `<span class="product__badge${badgeClass}">${product.badge}</span>` : ''}
         <button class="product__quick" type="button" data-quick="${product.id}" aria-label="Ver la ficha de ${escapeHtml(product.name)}">${EYE_ICON}</button>
@@ -309,8 +328,9 @@ function cardMarkup(product, index) {
           <div>
             <span class="product__price">${money(product.price)}</span>
             <span class="product__cuotas">3 cuotas sin interés</span>
+            <span class="product__stock ${stockClass}">${stockLabel(stock)}</span>
           </div>
-          <button class="product__add" type="button" data-add="${product.id}" aria-label="Agregar ${escapeHtml(product.name)} al carrito">+</button>
+          <button class="product__add" type="button" data-add="${product.id}" aria-label="Agregar ${escapeHtml(product.name)} al carrito" ${soldOut ? 'disabled aria-disabled="true"' : ''}>${soldOut ? '—' : '+'}</button>
         </div>
       </div>
     </article>`;
@@ -329,6 +349,18 @@ function renderProducts() {
 /* ---------------------------------------------------------
    4.b Catálogo y reseñas desde Supabase
 --------------------------------------------------------- */
+
+function normalizeStock(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return 300;
+  return Math.max(0, Math.min(300, Math.round(n)));
+}
+
+function stockLabel(stock) {
+  if (stock <= 0) return 'Sin stock';
+  if (stock <= 10) return `Últimas ${stock} unidades`;
+  return `Stock: ${stock} / 300`;
+}
 
 function mapProductRow(row) {
   let palette = row.palette;
@@ -355,6 +387,7 @@ function mapProductRow(row) {
     badge: row.badge || null,
     badgeGold: Boolean(row.badge_gold),
     image: row.image || null,
+    stock: normalizeStock(row.stock),
     palette: {
       a: palette.a || '#d8c7a3',
       b: palette.b || '#8a6b3f',
@@ -633,16 +666,25 @@ function openModal(id) {
   media.style.background = `radial-gradient(120% 100% at 50% 0%, ${product.palette.glow} 0%, ${product.palette.bg} 60%, #fcfaf4 100%)`;
   media.innerHTML = mediaMarkup(product, true);
 
+  const stock = normalizeStock(product.stock);
+  const soldOut = stock <= 0;
+
   $('[data-modal-family]').textContent = `${product.family} · ${product.conc} · ${product.ml} ml`;
   $('[data-modal-name]').textContent = product.name;
   $('[data-modal-desc]').textContent = product.desc;
   $('[data-modal-price]').textContent = money(product.price);
-  $('[data-modal-meta]').textContent = `${product.ml} ml · 3 cuotas sin interés · Envío gratis desde $150.000`;
+  $('[data-modal-meta]').textContent = `${product.ml} ml · ${stockLabel(stock)} · Envío gratis desde $150.000`;
 
   const noteLabels = ['Salida', 'Corazón', 'Fondo'];
   $('[data-modal-notes]').innerHTML = product.notes.map((note, index) => (
     `<li><span>${noteLabels[index] || 'Nota'}</span>${note}</li>`
   )).join('');
+
+  const modalAdd = $('[data-modal-add]');
+  if (modalAdd) {
+    modalAdd.disabled = soldOut;
+    modalAdd.innerHTML = soldOut ? 'Sin stock' : 'Agregar al carrito <span class="arrow">→</span>';
+  }
 
   modalEl.removeAttribute('inert');
   document.body.classList.add('modal-open');
@@ -979,22 +1021,69 @@ if (checkoutFormEl) {
       submitButton.textContent = 'Registrando…';
     }
 
-    const { error } = await db.from('orders').insert({
-      code,
-      customer_name: name,
-      email,
-      phone: phone || null,
-      province: province || null,
-      city: city || null,
-      address: address || null,
-      zip: zip || null,
-      shipping_method: selectedShipping,
-      shipping_label: method ? method.label : null,
-      subtotal,
-      shipping_cost: shipping,
-      total,
-      items
-    });
+    const paymentMethod = value('#co-payment');
+    const paymentLabels = {
+      mercadopago: 'Mercado Pago (tarjeta o dinero en cuenta)',
+      transferencia: 'Transferencia bancaria',
+      efectivo: 'Efectivo al retirar'
+    };
+    const paymentLabel = paymentLabels[paymentMethod] || paymentMethod;
+
+    // Intentamos usar la función segura (descuenta stock). Si no existe aún,
+    // hacemos un insert simple para no romper la compra.
+    let orderError = null;
+    let rpcUsed = false;
+
+    const rpcPayload = {
+      p_code: code,
+      p_customer_name: name,
+      p_email: email,
+      p_phone: phone || null,
+      p_province: province || null,
+      p_city: city || null,
+      p_address: address || null,
+      p_zip: zip || null,
+      p_shipping_method: selectedShipping,
+      p_shipping_label: method ? method.label : null,
+      p_subtotal: subtotal,
+      p_shipping_cost: shipping,
+      p_total: total,
+      p_items: items.map((it) => ({ id: it.id, qty: it.qty })),
+      p_payment_method: paymentMethod,
+      p_payment_status: 'pendiente'
+    };
+
+    const rpc = await db.rpc('place_order', rpcPayload);
+    if (rpc.error) {
+      // Si la función no existe todavía, fallback al insert directo.
+      const msg = String(rpc.error.message || '').toLowerCase();
+      const missingRpc = rpc.error.code === 'PGRST202' || (msg.includes('function') && msg.includes('place_order'));
+      if (missingRpc) {
+        const fallback = await db.from('orders').insert({
+          code,
+          customer_name: name,
+          email,
+          phone: phone || null,
+          province: province || null,
+          city: city || null,
+          address: address || null,
+          zip: zip || null,
+          shipping_method: selectedShipping,
+          shipping_label: method ? method.label : null,
+          subtotal,
+          shipping_cost: shipping,
+          total,
+          items,
+          payment_method: paymentMethod,
+          payment_status: 'pendiente'
+        });
+        orderError = fallback.error;
+      } else {
+        orderError = rpc.error;
+      }
+    } else {
+      rpcUsed = true;
+    }
 
     checkoutSubmitting = false;
     if (submitButton) {
@@ -1002,15 +1091,28 @@ if (checkoutFormEl) {
       submitButton.innerHTML = originalLabel;
     }
 
-    if (error) {
-      console.error('[Casa Pampa] No se pudo registrar el pedido.', error);
-      showToast('No pudimos registrar el pedido. Probá de nuevo.');
+    if (orderError) {
+      console.error('[Casa Pampa] No se pudo registrar el pedido.', orderError);
+      const msg = String(orderError.message || '');
+      if (/stock/i.test(msg)) {
+        showToast(msg);
+        await loadProductsFromDb();
+      } else {
+        showToast('No pudimos registrar el pedido. Probá de nuevo.');
+      }
       return;
     }
 
     cart = [];
     saveCart();
     renderCart();
+    if (rpcUsed) loadProductsFromDb();
+
+    const payNote = paymentMethod === 'transferencia'
+      ? '<p><strong>Pago por transferencia:</strong> te enviamos el alias/CBU y el monto exacto a tu mail para que puedas transferir.</p>'
+      : paymentMethod === 'efectivo'
+        ? '<p><strong>Pago en efectivo:</strong> abonás al retirar en el showroom (Gorriti 4800, Palermo).</p>'
+        : '<p><strong>Pago con Mercado Pago:</strong> te enviamos el link de pago (tarjeta, débito o dinero en cuenta) a tu mail.</p>';
 
     checkoutFormEl.hidden = true;
     if (checkoutSuccessEl) {
@@ -1018,14 +1120,16 @@ if (checkoutFormEl) {
       checkoutSuccessEl.innerHTML = `
         <p class="eyebrow">Pedido registrado</p>
         <h3 class="display">¡Gracias, ${escapeHtml(name.split(' ')[0])}!</h3>
-        <p>Guardamos tu pedido con el código <strong>${code}</strong> y te vamos a escribir a ${escapeHtml(email)} para coordinar el pago y la entrega.</p>
+        <p>Guardamos tu pedido <strong>${code}</strong> por ${escapeHtml(money(total))}.</p>
+        ${payNote}
+        <p class="checkout__small">Te escribimos a ${escapeHtml(email)} para coordinar el pago y la entrega. Método: ${escapeHtml(paymentLabel)}.</p>
         <span class="checkout__code">${code}</span>
         <button class="btn btn--dark btn--block" type="button" data-close-checkout>Cerrar</button>`;
       const closeButton = checkoutSuccessEl.querySelector('[data-close-checkout]');
       if (closeButton) closeButton.focus({ preventScroll: true });
     }
 
-    showToast(`Pedido ${code} registrado. Te escribimos por mail.`);
+    showToast(`Pedido ${code} registrado.`);
   });
 }
 

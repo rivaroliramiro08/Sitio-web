@@ -596,8 +596,18 @@
           </div>
 
           <div class="field field--full">
+            <label for="co-payment">Medio de pago</label>
+            <select id="co-payment" name="payment" required>
+              <option value="">Elegí una opción</option>
+              <option value="mercadopago">Mercado Pago (tarjeta, débito o dinero en cuenta)</option>
+              <option value="transferencia">Transferencia bancaria</option>
+              <option value="efectivo">Efectivo al retirar en showroom</option>
+            </select>
+          </div>
+
+          <div class="field field--full">
             <button class="btn btn--dark btn--block" type="submit" data-checkout-submit>Confirmar pedido <span class="arrow">→</span></button>
-            <p class="checkout__note">Registramos el pedido y te escribimos para coordinar el pago (Mercado Pago o transferencia) y la entrega. Envío gratis desde $150.000.</p>
+            <p class="checkout__note">El pago se coordina de forma segura: si elegís Mercado Pago te enviamos el link de pago; si elegís transferencia, el alias/CBU. No ingreses datos de tarjeta en este formulario.</p>
           </div>
         </form>
 

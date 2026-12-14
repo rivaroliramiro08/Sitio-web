@@ -2287,6 +2287,26 @@ body.checkout-open .modal--checkout .modal__dialog { transform: none; }
 }
 
 .checkout-success p strong { color: var(--ink); }
+.checkout-success .checkout__small { font-size: 11px; color: var(--muted); }
+
+.product__stock {
+  display: block;
+  margin-top: 6px;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6f7a58;
+}
+.product__stock.is-low { color: #a65b2a; }
+.product__stock.is-out { color: #9a5a4a; }
+.product.is-soldout .product__media img,
+.product.is-soldout .product__media .bottle { opacity: 0.45; filter: grayscale(0.2); }
+.product__add[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
 
 .checkout-success .checkout__code {
   display: inline-block;

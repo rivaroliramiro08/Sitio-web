@@ -6,7 +6,7 @@ Esta guía deja el sitio conectado a tu base de datos de Supabase. No hace falta
 
 | Tabla | Uso en el sitio | Quién puede leerla |
 |---|---|---|
-| `products` | Catálogo de perfumes (nombre, precio, notas, colores, etc.) | Todos (público) |
+| `products` | Catálogo de perfumes (nombre, precio, stock, notas, colores, etc.) | Todos (público) |
 | `reviews` | Reseñas de clientes (solo las publicadas) | Todos (público) |
 | `subscribers` | Emails del newsletter | Nadie desde el sitio |
 | `orders` | Pedidos del carrito | Nadie desde el sitio |
@@ -46,6 +46,8 @@ Guardá el archivo. Mientras sigan los textos `TU-PROYECTO` / `TU-ANON-KEY`, el 
 
 ## Paso 3 · Crear las tablas y cargar los datos
 
+> Si ya ejecutaste una versión anterior del SQL: volvé a ejecutar `supabase/schema.sql` completo. Agrega la columna `stock` (máx. 300), las columnas de pago en `orders` y la función segura `place_order` que descuenta stock al confirmar una compra. No borra tus datos.
+
 1. En Supabase, abrí **SQL Editor** en el menú lateral.
 2. Tocá **New query**.
 3. Abrí el archivo `supabase/schema.sql` de este proyecto, copiá **todo** su contenido y pegalo en el editor.
@@ -53,7 +55,7 @@ Guardá el archivo. Mientras sigan los textos `TU-PROYECTO` / `TU-ANON-KEY`, el 
 
 Eso crea las 4 tablas, activa RLS, configura los permisos y carga:
 
-- Los 9 perfumes del catálogo.
+- Los 9 perfumes del catálogo (cada uno con stock inicial 300).
 - Las 3 reseñas que ya estaban en el sitio.
 
 Es seguro volver a ejecutarlo: no duplica filas ni pisa cambios que hagas después de la primera carga.
@@ -129,9 +131,9 @@ git push -u origin main
 
 Todo se hace desde **Table Editor** en Supabase, sin tocar código.
 
-### Agregar o editar un perfume
+### Agregar o editar un perfume (y stock)
 
-En la tabla `products`:
+En la tabla `products` podés cambiar precio, nombre, fotos y también el **stock** en cualquier momento:
 
 | Columna | Qué poner |
 |---|---|
@@ -149,6 +151,7 @@ En la tabla `products`:
 | `badge_gold` | `true` si la etiqueta va en dorado |
 | `image` | Ruta o URL de la foto. Vacío = botella ilustrada en CSS |
 | `palette` | Colores de la botella: `{"a":"#b9c78e","b":"#5a6a3d","cap":"#39412a","bg":"#e9ead9","glow":"#d9dfb9"}` |
+| `stock` | **Cantidad disponible** (0 a 300). Ej: `300`. Poné `0` para marcarlo como sin stock |
 | `active` | `true` para mostrarlo, `false` para ocultarlo |
 | `sort_order` | Orden en la grilla (menor primero) |
 
